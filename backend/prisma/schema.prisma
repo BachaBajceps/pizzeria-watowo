@@ -1,0 +1,97 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum OrderStatus {
+  PRZYJETE        // Zamówienie przyjęte
+  PRZYGOTOWANIE   // W trakcie przygotowania
+  GOTOWE          // Gotowe do odbioru/dostawy
+  W_DOSTAWIE      // W dostawie (tylko dla dostawy)
+  ZREALIZOWANE    // Zrealizowane
+}
+
+enum DeliveryType {
+  ODBIOR_OSOBISTY
+  DOSTAWA
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  firstName String?
+  lastName  String?
+  phone     String?
+  role      UserRole @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders Order[]
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  price       Float
+  imageUrl    String?
+  category    String   // np. "Pizza", "Napoje", "Dodatki"
+  available   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  orderItems OrderItem[]
+}
+
+model Order {
+  id                String       @id @default(uuid())
+  orderNumber       String       @unique
+  userId            String
+  user              User         @relation(fields: [userId], references: [id])
+
+  status            OrderStatus  @default(PRZYJETE)
+  deliveryType      DeliveryType
+
+  // Dane adresowe (opcjonalne)
+  deliveryAddress   String?
+  deliveryCity      String?
+  deliveryPostalCode String?
+  deliveryPhone     String?
+
+  // Płatność
+  totalAmount       Float
+  stripePaymentId   String?      // ID płatności z Stripe
+  paid              Boolean      @default(false)
+
+  // Szacowany czas dostawy (w minutach)
+  estimatedDeliveryTime Int      @default(30)
+
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  orderItems        OrderItem[]
+}
+
+model OrderItem {
+  id        String   @id @default(uuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id])
+  quantity  Int
+  price     Float    // Cena w momencie zamówienia
+  createdAt DateTime @default(now())
+}

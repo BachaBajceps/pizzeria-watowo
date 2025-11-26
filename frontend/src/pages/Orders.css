@@ -1,0 +1,124 @@
+.orders-page {
+  min-height: calc(100vh - 200px);
+  padding-bottom: 40px;
+}
+
+.empty-orders {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+  font-size: 18px;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.order-card {
+  background-color: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.order-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  cursor: pointer;
+  gap: 20px;
+}
+
+.order-info h3 {
+  font-size: 20px;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.order-date {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.order-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.order-total {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.expand-icon {
+  color: var(--text-secondary);
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+.order-details {
+  border-top: 1px solid var(--border-color);
+  padding: 24px;
+  background-color: var(--background);
+}
+
+.order-delivery-info,
+.order-items-list {
+  margin-bottom: 24px;
+}
+
+.order-delivery-info:last-child,
+.order-items-list:last-child {
+  margin-bottom: 0;
+}
+
+.order-delivery-info h4,
+.order-items-list h4 {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.order-delivery-info p {
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+}
+
+.order-delivery-info strong {
+  color: var(--text-primary);
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.order-item:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 768px) {
+  .order-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .order-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
