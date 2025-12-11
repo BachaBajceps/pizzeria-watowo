@@ -19,7 +19,7 @@ enum OrderStatus {
   PRZYJETE        // Zamówienie przyjęte
   PRZYGOTOWANIE   // W trakcie przygotowania
   GOTOWE          // Gotowe do odbioru/dostawy
-  W_DOSTAWIE      // W dostawie (tylko dla dostawy)
+  W_DOSTAWIE      // W dostawie
   ZREALIZOWANE    // Zrealizowane
 }
 
@@ -48,7 +48,7 @@ model Product {
   description String?
   price       Float
   imageUrl    String?
-  category    String   // np. "Pizza", "Napoje", "Dodatki"
+  category    String   // "Pizza", "Napoje", "Dodatki"
   available   Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
